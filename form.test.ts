@@ -5,9 +5,9 @@ const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 
 test('empty form with default and custom destinations', () => {
   expect(HexletCode.formFor(template, {}, () => {}))
-    .toBe('<form action="#" method="post"></form>');
+    .toBe('<form method="post" action="#"></form>');
   expect(HexletCode.formFor(template, { url: '/users' }, () => {}))
-    .toBe('<form action="/users" method="post"></form>');
+    .toBe('<form method="post" action="/users"></form>');
 });
 
 test('fields follow callback order and accept extra attributes', () => {
@@ -15,7 +15,7 @@ test('fields follow callback order and accept extra attributes', () => {
     f.input('name', { class: 'user-input' });
     f.input('job', { as: 'textarea' });
   });
-  expect(html).toBe('<form action="#" method="post">'
+  expect(html).toBe('<form method="post" action="#">'
     + '<label for="name">Name</label><input name="name" type="text" value="rob" class="user-input">'
     + '<label for="job">Job</label><textarea cols="20" rows="40" name="job">hexlet</textarea></form>');
 });
@@ -36,7 +36,7 @@ test('label options stay on the label and submit defaults to Save', () => {
     f.input('job', { label: 'Profession', labelHtml: { class: 'label-lg' } });
     f.submit();
   });
-  expect(html).toBe('<form action="#" method="post">'
+  expect(html).toBe('<form method="post" action="#">'
     + '<label for="job" class="label-lg">Profession</label>'
     + '<input name="job" type="text" value="hexlet">'
     + '<input type="submit" value="Save"></form>');

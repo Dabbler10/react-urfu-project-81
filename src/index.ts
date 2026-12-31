@@ -9,6 +9,6 @@ export default class HexletCode {
   ): string {
     const form = new FormBuilder(template);
     configure(form);
-    return new Tag('form', { action: url, method: 'post', ...attributes }, form.fields).toString();
+    return new Tag('form', { method: 'post', action: url, ...attributes }, form.fields).toString();
   }
 }
